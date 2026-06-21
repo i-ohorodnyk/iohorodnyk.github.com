@@ -1,0 +1,499 @@
+/* ============================================================= */
+/*  DESIGN TOKENS                                                 */
+/* ============================================================= */
+:root {
+  --olive:          #a9b596;
+  --olive-deep:     #8f9d7c;
+  --cream:          #f4f1eb;
+  --cream-shade:    #e9e3d6;
+  --burgundy:       #b50012;
+  --burgundy-dark:  #8a000e;
+  --burgundy-soft:  #c8323f;
+  --charcoal:       #2c2c2c;
+  --gold:           #c8a14a;
+  --gold-light:     #e7cf90;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script:  "Great Vibes", "Brush Script MT", cursive;
+  --font-body:    "Montserrat", system-ui, sans-serif;
+
+  --shadow-soft: 0 14px 40px rgba(44, 44, 44, 0.18);
+  --ease:        cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ============================================================= */
+/*  RESET / BASE                                                  */
+/* ============================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--olive);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Shared section title */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin: 0 0 0.4em;
+}
+.section-title--cream { color: var(--cream); }
+
+/* ============================================================= */
+/*  SECTION 1 — HERO / ENVELOPE                                   */
+/* ============================================================= */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--olive) 0%, var(--olive-deep) 100%);
+}
+
+/* Reserves vertical space ABOVE the envelope so the letter has
+   somewhere to slide up into when it opens. */
+.hero__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 230px;
+}
+
+/* The 3D scene. `perspective` is what gives the flap real depth
+   when it rotates on the X axis. Fixed px keeps the 3D math stable. */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 230px;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+/* ---- Layer 1: back shell (z-index 1) ---- */
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  z-index: 1;
+}
+
+/* ---- Layer 2: the letter (z-index 2, hidden behind the front) ----
+   Sits fully inside the 230px tall shell so it is concealed when
+   closed. On open it gets z-index 6 and slides up & out. */
+.letter {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  height: 200px;
+  margin: 0;
+  background: var(--cream);
+  border-radius: 6px;
+  z-index: 2;
+  /* Delicate "lace" border simulated with stacked box-shadows */
+  box-shadow:
+    inset 0 0 0 1px var(--cream-shade),
+    inset 0 0 0 5px var(--cream),
+    inset 0 0 0 6px var(--gold-light),
+    0 10px 24px rgba(44, 44, 44, 0.22);
+  transform: translateY(0);
+  /* Letter waits, then rises: delayed so the flap opens first.    */
+  transition:
+    transform 0.9s var(--ease) 0.55s,
+    z-index   0s linear 0.55s;
+}
+.letter__inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 18px;
+}
+.letter__eyebrow {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+.letter__names {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0.15em 0 0.2em;
+  color: var(--charcoal);
+}
+.letter__rule {
+  width: 46px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 0 0.5em;
+}
+.letter__body {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: #4a4a4a;
+}
+.letter__date {
+  margin: 0.6em 0 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--burgundy);
+}
+
+/* ---- Layer 3: front panel (z-index 3) ----
+   Solid + opaque so the letter behind it is fully hidden when closed. */
+.envelope__front {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  z-index: 3;
+  overflow: hidden;
+}
+/* The lower "pocket" flap, drawn as an upward CSS triangle in a
+   slightly lighter shade to read as a fold. */
+.envelope__front::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 150px solid var(--burgundy-soft);
+  opacity: 0.55;
+}
+
+/* ---- Layer 4: top flap (z-index 5) ----
+   A downward-pointing triangle hinged at its top edge. */
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 138px;
+  background: linear-gradient(160deg, var(--burgundy-soft) 0%, var(--burgundy) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.28));
+  transform-origin: top center;   /* hinge line is the top edge      */
+  transform: rotateX(0deg);
+  z-index: 5;
+  /* Flap rotates first; its z-index drops AFTER it has swung open
+     so it tucks behind the rest of the envelope. */
+  transition:
+    transform 0.7s var(--ease),
+    z-index   0s linear 0.35s;
+}
+.seal {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.4),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.25),
+    0 3px 6px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--burgundy-dark);
+  transition: opacity 0.3s ease;
+}
+
+/* ---------- OPEN STATE ---------- */
+.envelope.is-open .envelope__flap {
+  transform: rotateX(180deg);   /* swing up & over the hinge        */
+  z-index: 0;                    /* …then slip behind everything     */
+}
+.envelope.is-open .seal { opacity: 0; }     /* hide mirrored seal    */
+
+.envelope.is-open .letter {
+  transform: translateY(-208px); /* glide up out of the pocket       */
+  z-index: 6;                     /* now in front of the panel        */
+}
+
+/* Hint text under the envelope */
+.hero__hint {
+  margin: 2.4rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream);
+  animation: pulse 2.4s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+.envelope.is-open ~ .hero__hint,
+.hero__hint.is-hidden { opacity: 0; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
+  50%      { opacity: 1;    transform: translateY(3px); }
+}
+
+/* ============================================================= */
+/*  SECTION 2 — DRESS CODE                                        */
+/* ============================================================= */
+.dress { background: var(--cream); padding: 4rem 1.25rem; }
+.dress__wrap { max-width: 880px; margin: 0 auto; }
+.dress__subtitle {
+  text-align: center;
+  max-width: 32ch;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  color: #555;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-bottom: 3rem;
+}
+.swatch {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow:
+    0 8px 18px rgba(44, 44, 44, 0.22),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+  display: grid;
+  place-items: end center;
+  position: relative;
+}
+.swatch span {
+  position: absolute;
+  bottom: -1.6rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6a6a6a;
+  white-space: nowrap;
+}
+
+.outfits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.outfits__col { margin: 0; flex: 1 1 260px; max-width: 360px; }
+.outfits__label {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--burgundy);
+}
+.outfits__images { display: flex; gap: 0.85rem; justify-content: center; }
+.outfits__images img {
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+  flex: 1 1 0;
+  height: auto;
+}
+
+/* ============================================================= */
+/*  SECTION 3 — TIMELINE                                          */
+/* ============================================================= */
+.timeline { background: var(--olive); padding: 4rem 1rem; }
+.timeline__paper {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--cream);
+  padding: 3rem 1.25rem;
+  border-radius: 24px;
+  /* Wavy/scalloped paper edge via a repeating radial mask on a border */
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+.timeline__paper::before,
+.timeline__paper::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px -2px, transparent 9px, var(--cream) 10px) repeat-x;
+  background-size: 20px 14px;
+}
+.timeline__paper::before { top: -12px; transform: rotate(180deg); }
+.timeline__paper::after  { bottom: -12px; }
+
+.steps { position: relative; margin-top: 1.5rem; }
+/* The vertical center line */
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 2px;
+  background: linear-gradient(var(--burgundy), var(--gold));
+}
+
+.step {
+  position: relative;
+  padding-left: 52px;
+  margin-bottom: 2.2rem;
+  /* Hidden initial state — IntersectionObserver adds .visible */
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.step:last-child { margin-bottom: 0; }
+.step.visible { opacity: 1; transform: translateY(0); }
+
+/* Heart node sitting on the line (line is at x = 18px on mobile) */
+.step::before {
+  content: "\2665"; /* ♥ */
+  position: absolute;
+  left: 4px;
+  top: -2px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--burgundy);
+  background: var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cream), 0 4px 8px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+}
+
+.step__card { padding: 0.2rem 0; }
+.step__time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--burgundy);
+}
+.step__name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 1.8rem;
+  margin: 0.1rem 0 0.2rem;
+}
+.step__note { margin: 0; font-size: 0.82rem; font-weight: 300; color: #555; }
+
+/* ============================================================= */
+/*  SECTION 4 — COUNTDOWN                                         */
+/* ============================================================= */
+.countdown { background: var(--cream); padding: 4rem 1.25rem 5rem; }
+.countdown__wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+
+.counter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin: 2rem auto 2.5rem;
+  max-width: 460px;
+}
+.counter__unit {
+  background: var(--olive);
+  color: var(--cream);
+  padding: 1.1rem 0.4rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+.counter__num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.counter__label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.countdown__signature {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+/* ============================================================= */
+/*  RESPONSIVE — TABLET / DESKTOP                                 */
+/* ============================================================= */
+@media (min-width: 720px) {
+  .envelope { width: 380px; height: 270px; }
+  .envelope__flap { height: 162px; }
+  .envelope__front::before {
+    border-left-width: 190px;
+    border-right-width: 190px;
+    border-bottom-width: 178px;
+  }
+  .seal { top: 80px; }
+  .letter { height: 238px; }
+  .letter__names { font-size: 2.4rem; }
+  .letter__body { font-size: 0.8rem; }
+  .envelope.is-open .letter { transform: translateY(-244px); }
+  .hero__stage { padding-top: 270px; }
+
+  /* Alternating left/right timeline with a centered line */
+  .steps::before { left: 50%; transform: translateX(-50%); }
+  .step { width: 50%; padding-left: 0; margin-bottom: 2.6rem; }
+
+  .step--left  { padding-right: 44px; text-align: right; }
+  .step--right { margin-left: 50%; padding-left: 44px; text-align: left; }
+
+  /* Re-center the heart node on the middle line for each side */
+  .step--left::before  { left: auto; right: -14px; }
+  .step--right::before { left: -14px; }
+}
+
+/* ============================================================= */
+/*  ACCESSIBILITY — REDUCED MOTION                                */
+/* ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .letter,
+  .envelope__flap,
+  .step { transition-duration: 0.001ms !important; }
+  .hero__hint { animation: none; opacity: 0.7; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ілля &amp; Анастасія — Запрошення</title>
+
+  <!-- Google Fonts: Playfair Display (headings), Great Vibes (names), Montserrat (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================= -->
+  <!-- SECTION 1 — HERO / ENVELOPE                                   -->
+  <!-- ============================================================= -->
+  <header class="hero" id="hero">
+    <div class="hero__stage">
+
+      <!-- The whole interactive object. role/tabindex make it keyboard-accessible. -->
+      <div class="envelope" id="envelope" role="button" tabindex="0"
+           aria-label="Відкрити запрошення" aria-expanded="false">
+
+        <!-- Layer 1 (back): the inner shell the letter lives in -->
+        <div class="envelope__back" aria-hidden="true"></div>
+
+        <!-- Layer 2 (letter): hidden behind the front when closed; slides up on open -->
+        <article class="letter" aria-hidden="false">
+          <div class="letter__inner">
+            <p class="letter__eyebrow">Запрошення на весілля</p>
+            <h1 class="letter__names">Ілля &amp; Анастасія</h1>
+            <span class="letter__rule" aria-hidden="true"></span>
+            <p class="letter__body">
+              Дорогі рідні та друзі! З великою радістю запрошуємо вас
+              розділити з нами особливий день…
+            </p>
+            <p class="letter__date">15 вересня 2026</p>
+          </div>
+        </article>
+
+        <!-- Layer 3 (front): solid panel that conceals the letter when closed -->
+        <div class="envelope__front" aria-hidden="true"></div>
+
+        <!-- Layer 4 (flap): hinges open from the top; carries the wax seal -->
+        <div class="envelope__flap" aria-hidden="true">
+          <div class="seal" aria-hidden="true">І&amp;А</div>
+        </div>
+      </div>
+
+      <p class="hero__hint" id="heroHint">Натисніть, щоб відкрити</p>
+    </div>
+  </header>
+
+  <!-- ============================================================= -->
+  <!-- SECTION 2 — DRESS CODE                                        -->
+  <!-- ============================================================= -->
+  <section class="dress" id="dress">
+    <div class="dress__wrap">
+      <h2 class="section-title">Dress Code</h2>
+      <p class="dress__subtitle">
+        Нам буде дуже приємно, якщо ви підтримаєте нашу кольорову гаму
+      </p>
+
+      <ul class="swatches" aria-label="Палітра кольорів">
+        <li class="swatch" style="--c:#d9cbb3" title="Бежевий"><span>Бежевий</span></li>
+        <li class="swatch" style="--c:#5a3d2b" title="Темно-коричневий"><span>Шоколад</span></li>
+        <li class="swatch" style="--c:#c98a93" title="Пудрово-рожевий"><span>Пудра</span></li>
+        <li class="swatch" style="--c:#3f5d44" title="Лісова зелень"><span>Зелень</span></li>
+      </ul>
+
+      <div class="outfits">
+        <figure class="outfits__col">
+          <figcaption class="outfits__label">Для неї</figcaption>
+          <div class="outfits__images">
+            <img src="https://placehold.co/220x300/d9cbb3/2c2c2c?text=Сукня+1" alt="Приклад сукні в бежевих тонах" loading="lazy" />
+            <img src="https://placehold.co/220x300/c98a93/2c2c2c?text=Сукня+2" alt="Приклад сукні в пудрових тонах" loading="lazy" />
+          </div>
+        </figure>
+
+        <figure class="outfits__col">
+          <figcaption class="outfits__label">Для нього</figcaption>
+          <div class="outfits__images">
+            <img src="https://placehold.co/220x300/5a3d2b/f4f1eb?text=Костюм+1" alt="Приклад костюма в коричневих тонах" loading="lazy" />
+            <img src="https://placehold.co/220x300/3f5d44/f4f1eb?text=Костюм+2" alt="Приклад костюма в зелених тонах" loading="lazy" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECTION 3 — TIMELINE                                          -->
+  <!-- ============================================================= -->
+  <section class="timeline" id="timeline">
+    <div class="timeline__paper">
+      <h2 class="section-title section-title--cream">Програма дня</h2>
+
+      <ol class="steps" aria-label="Розклад заходу">
+        <li class="step step--left">
+          <div class="step__card">
+            <span class="step__time">12:30</span>
+            <h3 class="step__name">Фуршет</h3>
+            <p class="step__note">Вітальні келихи та легкі закуски</p>
+          </div>
+        </li>
+
+        <li class="step step--right">
+          <div class="step__card">
+            <span class="step__time">13:00</span>
+            <h3 class="step__name">Церемонія</h3>
+            <p class="step__note">Найголовніша мить нашого дня</p>
+          </div>
+        </li>
+
+        <li class="step step--left">
+          <div class="step__card">
+            <span class="step__time">14:00</span>
+            <h3 class="step__name">Банкет</h3>
+            <p class="step__note">Святкова вечеря, музика та танці</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECTION 4 — COUNTDOWN                                         -->
+  <!-- ============================================================= -->
+  <section class="countdown" id="countdown">
+    <div class="countdown__wrap">
+      <h2 class="section-title">До зустрічі залишилось</h2>
+
+      <div class="counter" id="counter" role="timer" aria-live="polite">
+        <div class="counter__unit">
+          <span class="counter__num" id="cd-days">00</span>
+          <span class="counter__label">Днів</span>
+        </div>
+        <div class="counter__unit">
+          <span class="counter__num" id="cd-hours">00</span>
+          <span class="counter__label">Годин</span>
+        </div>
+        <div class="counter__unit">
+          <span class="counter__num" id="cd-mins">00</span>
+          <span class="counter__label">Хвилин</span>
+        </div>
+        <div class="counter__unit">
+          <span class="counter__num" id="cd-secs">00</span>
+          <span class="counter__label">Секунд</span>
+        </div>
+      </div>
+
+      <p class="countdown__signature">З любов’ю, Ілля &amp; Анастасія</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
